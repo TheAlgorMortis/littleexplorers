@@ -13,16 +13,13 @@
   border-radius: 1rem;
   box-shadow: 0 4px 3px rgba(0, 0, 0, 0.5);
 }
-
 .desktopHeader {
   display: flex;
   align-items: center;
 }
-
 .titleSizer {
   flex: 1;
 }
-
 .title {
   color: var(--border-color);
   font-family: "Fredoka One", sans-serif;
@@ -64,6 +61,7 @@
 .navButton,
 .navSelected {
   color: var(--fg-color);
+  background-color: var(--bg-color);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -89,7 +87,7 @@
 
 .navLink {
   color: var(--fg-color);
-  background: var(--btn-color);
+  background-color: var(--bg-color);
   font-size: 0.9rem;
   display: flex;
   align-items: center;
@@ -112,12 +110,12 @@
 }
 
 .navButton {
-  background: var(--nav-btn-color);
+  background: var(--bg-color);
 }
 
 .navButton:hover {
   color: var(--fg-hover);
-  background: var(--border-color);
+  background: var(--bg-color-color);
 }
 
 .navSelected {

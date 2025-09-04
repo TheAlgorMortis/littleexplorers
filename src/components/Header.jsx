@@ -4,6 +4,7 @@ import "./Bodies.css";
 import { FaPhone } from "react-icons/fa6";
 import { MdEmail } from "react-icons/md";
 import { FaLocationDot } from "react-icons/fa6";
+import { Link, NavLink } from "react-router-dom";
 
 /**
  * The header for the website
@@ -21,12 +22,13 @@ export default function Header({ page, setPage, username, setUsername }) {
   };
 
   return (
-    <header className="header">
-      <div className="desktopHeader">
+    <header>
+      <div className="header desktopHeader">
         <h1 className="xCol"> Welcome to </h1>
         <Title />
         <ContactBlock />
       </div>
+      <NavArea />
       <div className="mobileHeader"></div>
     </header>
   );
@@ -76,59 +78,28 @@ function ContactBlock() {
  * @returns {JSX.Element} The rendered nav component
  */
 function NavArea({ page, setPage }) {
-  /* Decide on styles for navigation */
-  const homeStyle = page === "home" ? "navSelected" : "navButton";
-  const educationStyle = page === "education" ? "navSelected" : "navButton";
-  const skillsStyle = page === "skills" ? "navSelected" : "navButton";
-  const blogsStyle = page === "blog" ? "navSelected" : "navButton";
-
   /* Return the react component */
   return (
     <div className="navGroup">
       <nav className="nav">
-        <a className={homeStyle} onClick={() => setPage("home")}>
-          <IoIosHome /> Home
-        </a>
-        <a className={educationStyle} onClick={() => setPage("education")}>
-          <HiAcademicCap /> Education
-        </a>
-        <a className={skillsStyle} onClick={() => setPage("skills")}>
-          <LuKeyboard /> Skills/Experience
-        </a>
-        {/*<a className={blogsStyle} onClick={() => setPage("blog")}><MdOutlineForum/>Blog</a> */}
-      </nav>
-      <nav className="nav">
-        <a className="navLink" href="./CV.pdf" download="CV-Dylan-Reid">
-          <FaFileDownload />
-          CV
-        </a>
-        <a
-          className="navLink"
-          href="https://github.com/TheAlgorMortis"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <FaGithub />
-          Github
-        </a>
-        <a
-          className="navLink"
-          href="https://www.linkedin.com/in/dylan-james-reid/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <FaLinkedin />
-          Linkedin
-        </a>
-        <a
-          className="navLink"
-          href="https://ddylanrreid.wixsite.com/my-site"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <FaBook />
-          My Writing
-        </a>
+        <NavLink to="/" end className="navButton">
+          Home
+        </NavLink>
+        <NavLink to="/aftercare" className="navButton">
+          Aftercare
+        </NavLink>
+        <NavLink to="/preschool" className="navButton">
+          Preschool
+        </NavLink>
+        <NavLink to="/premises" className="navButton">
+          Premises
+        </NavLink>
+        <NavLink to="/team" className="navButton">
+          Team
+        </NavLink>
+        <NavLink to="/contact" className="navButton">
+          Contact
+        </NavLink>
       </nav>
     </div>
   );
