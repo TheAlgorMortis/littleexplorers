@@ -1,59 +1,73 @@
-## Dylan Reid's personal website
-This project is a personal website for Dylan James Reid.
+# React + TypeScript + Vite
 
-It has sections that display my profile, education, skills, and experience. You
-can also log in to post on a blog forum, that anyone can view when logged out.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-The website features dark mode, responsive design, links to other sites, and a
-button to download my CV.
+Currently, two official plugins are available:
 
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-## Directory structure
+## React Compiler
 
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
+
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 ```
-personal-website/                   # all source code lives here
-├── README.md           # This file
-├── Makefile            # The makefile will add this
-├── package.json
-├── package-lock.json
-├── vite.config.js
-├── index.html
-├── node_modules/        # ignored in git
-├── public/              # static assets (served as-is)
-│
-└── src/
-    ├── main.jsx         # React entry point
-    ├── App.jsx          # root component
-    ├── App.css          # root component CSS
-    ├── index.css        # global CSS + :root vars
-    │
-    ├── components/      # React UI pieces
-    │   ├── Home.jsx
-    │   ├── Header.jsx
-    │   ├── Header.css
-    │   ├── Bodies.css
-    │   ├── Education.jsx
-    │   ├── Login.jsx
-    │   ├── Blog.jsx
-    │   ├── ImageButton.jsx
-    │   └── Skills.jsx
-    │
-    ├── context/         # context provider for blog editing
-    │   └── BlogItemProvider.jsx
-    │
-    └── assets/          # default blog images, profile picture and json files
+
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 ```
-
-
-## Project Setup for local testing
-
-### Prerequisites
-- Node.js (LTS) and npm installed on Ubuntu.
-
-### Commands
-- `make install` — installs dependencies.
-- `make dev` — starts the Vite dev server at http://localhost:5173.
-- `make build` — builds the production bundle to `dist/`.
-- `make preview` — serves the built app at http://localhost:4173.
-- `make clean` — removes `dist/` and `node_modules/`.
-

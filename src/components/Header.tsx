@@ -4,22 +4,17 @@ import "./Bodies.css";
 import { FaPhone } from "react-icons/fa6";
 import { MdEmail } from "react-icons/md";
 import { FaLocationDot } from "react-icons/fa6";
-import { Link, NavLink } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 /**
  * The header for the website
  *
  * @component
  *
- * @returns {JSX.Element} The rendered header component.
+ * @returns The rendered header component.
  */
-export default function Header({ page, setPage, username, setUsername }) {
+export default function Header() {
   /** Import profile picture and profile information, or load it from local storage if it exists */
-
-  const mobileSetPage = (page) => {
-    setPage(page);
-    setMobileNav("");
-  };
 
   return (
     <header>
@@ -69,15 +64,9 @@ function ContactBlock() {
  * The navigation area for the header
  *
  * @component
- *
- * @param {Object} props
- * @param {String} props.page - The currently displayed page
- * @param {Function} props.setPage - The function to call when a new page is
- * selected
- *
- * @returns {JSX.Element} The rendered nav component
+ * @returns The rendered nav component
  */
-function NavArea({ page, setPage }) {
+function NavArea() {
   /* Return the react component */
   return (
     <div className="navGroup">
