@@ -10,12 +10,9 @@ import { NavLink } from "react-router-dom";
  * The header for the website
  *
  * @component
- *
  * @returns The rendered header component.
  */
 export default function Header() {
-  /** Import profile picture and profile information, or load it from local storage if it exists */
-
   return (
     <header>
       <div className="header desktopHeader">
@@ -29,6 +26,9 @@ export default function Header() {
   );
 }
 
+/**
+ * Title of the website
+ */
 function Title() {
   return (
     <div className="titleGroup">
@@ -40,21 +40,23 @@ function Title() {
   );
 }
 
+/**
+ * Contact information for the owner
+ */
 function ContactBlock() {
   return (
     <div className="titleGroup">
-      <h3 className="xCol">
+      <h3 className="contactBlock">
         <FaPhone />
         083 384 0914
       </h3>
-      <h3 className="xCol">
+      <a href="mailto:vanessa@littleExplorers.co.za" className="contactBlock">
         <MdEmail />
-        Vanessa@littleExplorers.co.za
-      </h3>
+        <h3> Vanessa@littleExplorers.co.za </h3>
+      </a>
       <h3 className="locationBlock">
-        {" "}
         <FaLocationDot />
-        Centrally Located in Valmary park{" "}
+        Centrally Located in Valmary park
       </h3>
     </div>
   );
@@ -62,12 +64,8 @@ function ContactBlock() {
 
 /**
  * The navigation area for the header
- *
- * @component
- * @returns The rendered nav component
  */
 function NavArea() {
-  /* Return the react component */
   return (
     <div className="navGroup">
       <nav className="nav">
@@ -87,7 +85,7 @@ function NavArea() {
           Team
         </NavLink>
         <NavLink to="/contact" className="navButton">
-          Contact
+          Enquire
         </NavLink>
       </nav>
     </div>

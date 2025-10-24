@@ -30,6 +30,15 @@
   font-family: "Fredoka One", sans-serif;
 }
 
+.contactBlock {
+  color: var(--x-color);
+  font-family: "Fredoka One", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
 .titleGroup {
   display: flex;
   align-items: center;
@@ -40,10 +49,14 @@
 .locationBlock {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
   background-color: var(--x-color);
   color: #fff;
   border: 3px solid var(--x-color);
+  gap: 0.5rem;
   border-radius: 1rem;
+  padding: 0.25rem 0.5rem;
 }
 
 /********************
@@ -82,6 +95,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  margin: 0.3rem 0.5rem;
   gap: 1rem;
 }
 
