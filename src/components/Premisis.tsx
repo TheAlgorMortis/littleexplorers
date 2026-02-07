@@ -3,7 +3,7 @@ import "./Bodies.css";
 /**
  * The Premisis component for the littleexplorers website
  */
-export default function Home() {
+export default function Premisis() {
   return (
     <div>
       <h2 className="sectionHeading">Where are we located?</h2>
