@@ -16,7 +16,7 @@ export default function Header() {
   return (
     <header>
       <div className="header desktopHeader">
-        <h1 className="xCol"> Welcome to </h1>
+        <h2 className="xCol"> Welcome to </h2>
         <Title />
         <ContactBlock />
       </div>
@@ -33,7 +33,7 @@ function Title() {
   return (
     <div className="titleGroup">
       <h1 className="title">
-        little e<span className="xCol">x</span>plorers{" "}
+        little e<span className="title-red">x</span>plorers{" "}
       </h1>
       <h2 className="xCol"> AFTERCARE AND PRESCHOOL </h2>
     </div>
@@ -78,8 +78,8 @@ function NavArea() {
         <NavLink to="/preschool" className="navButton">
           Preschool
         </NavLink>
-        <NavLink to="/premises" className="navButton">
-          Premises
+        <NavLink to="/contact" className="navButton">
+          Contact
         </NavLink>
         <NavLink to="/team" className="navButton">
           Team

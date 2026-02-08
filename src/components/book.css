@@ -1,0 +1,130 @@
+/* book.css */
+
+.book {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  gap: 0;
+}
+
+/* Equal-width pages */
+.book__page {
+  flex: 1 1 0;
+  min-height: 520px;
+  position: relative;
+
+  /* paper base must be opaque so backgrounds don't bleed through */
+  background-color: #fffef7;
+
+  /* dense, light-gray ruled lines */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.07) 0px,
+    rgba(0, 0, 0, 0.07) 1px,
+    transparent 1px,
+    transparent 18px
+  );
+
+  border-radius: 16px;
+
+  /* page depth */
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.18),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+/* content should always sit above background effects */
+.book__pageInner {
+  position: relative;
+  z-index: 2;
+  padding: 28px 26px;
+}
+
+/* soften the inner corners near the spine a bit */
+.book__page--left {
+  margin-right: -10px; /* overlap into the spine */
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.18),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.08),
+    /* inner fold */ inset -10px 0 14px rgba(0, 0, 0, 0.1),
+    inset -2px 0 0 rgba(0, 0, 0, 0.1);
+}
+
+.book__page--right {
+  margin-left: -10px; /* overlap into the spine */
+  border-top-left-radius: 0px;
+  border-bottom-left-radius: 0px;
+
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.18),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.08),
+    /* inner fold */ inset 10px 0 14px rgba(0, 0, 0, 0.1),
+    inset 2px 0 0 rgba(0, 0, 0, 0.1);
+}
+
+/* Center spine / gutter */
+.book__spine {
+  flex: 0 0 0;
+  width: 0;
+  position: relative;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* draw the crease as an overlay centered between pages */
+.book__spine::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0px;
+  bottom: 0px;
+  width: 23px;
+  transform: translateX(-50%);
+
+  background:
+    /* soft shadow both sides */
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.12),
+      rgba(0, 0, 0, 0.03) 100%,
+      rgba(0, 0, 0, 0.03) 60%,
+      rgba(0, 0, 0, 0.12)
+    ),
+    /* crisp center crease */
+      linear-gradient(
+        to right,
+        transparent 49%,
+        rgba(0, 0, 0, 0.22) 50%,
+        transparent 51%
+      );
+
+  border-radius: 999px;
+  opacity: 0.75;
+}
+
+/* Mobile: stack pages */
+@media (max-width: 900px) {
+  .book {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .book__spine {
+    display: none;
+  }
+
+  .book__page--left,
+  .book__page--right {
+    margin: 0;
+    border-radius: 16px;
+    box-shadow:
+      0 10px 28px rgba(0, 0, 0, 0.18),
+      inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  }
+}

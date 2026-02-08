@@ -25,6 +25,11 @@
   font-family: "Fredoka One", sans-serif;
 }
 
+.title-red {
+  color: var(--x-color);
+  font-family: "Fredoka One", sans-serif;
+}
+
 .xCol {
   color: var(--x-color);
   font-family: "Fredoka One", sans-serif;

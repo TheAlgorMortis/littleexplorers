@@ -19,6 +19,85 @@
   justify-content: center;
 }
 
+.standout {
+  outline: none;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  border-radius: 4px;
+  -webkit-box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.2);
+  -moz-box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.2);
+  box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.2);
+}
+.black {
+  color: #000;
+}
+.blue {
+  color: #024c9a;
+}
+.green {
+  color: #93a923;
+}
+.grey {
+  color: #333333;
+}
+.lightgrey {
+  color: #ccc;
+}
+.red {
+  color: #c10f33;
+}
+.white {
+  color: #fff;
+}
+.backdarkred {
+  background-color: #c10f33;
+}
+.backbrightred {
+  background-color: #ff0000;
+}
+.backred {
+  background-color: #ee2d53;
+}
+.backblue {
+  background-color: #8fd3d4;
+}
+.backdblue {
+  background-color: #014f99;
+}
+.backorange {
+  background-color: #f8b25b;
+}
+.backgreen {
+  background-color: #bed843;
+}
+.backpink {
+  background-color: #e996b5;
+}
+.backpurple {
+  background-color: #d27bd2;
+}
+.backwhite {
+  background-color: #fff;
+}
+.tabular {
+  table-layout: auto;
+  border-collapse: collapse;
+  empty-cells: show;
+  width: 97%;
+  margin: 5px auto;
+  border: solid 1px #ccc;
+}
+.tabular td {
+  padding: 2px;
+  font-size: 1em;
+}
+.tabular th {
+  padding: 2px;
+  font-size: 1.2em;
+  color: #000;
+  font-weight: bolder;
+  text-align: left;
+}
 /* Blocks for sections */
 .sectionBlock {
   display: flex;
@@ -45,6 +124,7 @@
 
 /* Subheading for sections */
 .sectionSubHeading {
+  background-color: var(--bg-color);
   display: flex;
   gap: 0.5rem;
   text-align: center;

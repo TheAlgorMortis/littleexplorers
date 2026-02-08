@@ -6,7 +6,9 @@ export default function Bottom() {
       <div className="clear"></div>
 
       <div className="footersection">
-        <span className="webdesign">@Copyright. Web design by Doug Reid</span>
+        <span className="webdesign">
+          @Copyright. Web design by Doug Reid and Dylan Reid
+        </span>
       </div>
     </>
   );
