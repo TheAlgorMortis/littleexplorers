@@ -10,7 +10,6 @@
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
-  padding: 0.5rem;
 }
 
 /* Header style for overall page */
@@ -24,11 +23,12 @@
   overflow: auto;
   overflow-x: hidden;
   padding: 1rem;
-  width: 70%;
+  width: 80%;
   align-items: center;
   max-width: 100%;
   margin: 0 auto;
   list-style-position: inside;
+  padding: 0.5rem;
 }
 
 @media (max-width: 1080px) {
@@ -36,7 +36,6 @@
     overflow: auto;
     overflow-x: hidden;
     width: 100%;
-    padding: 0.5rem 0rem;
     max-width: 100%;
     margin: 0 auto;
   }

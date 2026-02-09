@@ -1,16 +1,19 @@
 /* Components */
+
 import "./Header.css";
 import "./Bodies.css";
-import { FaBars, FaLocationDot, FaPhone, FaXmark } from "react-icons/fa6";
-import { MdEmail } from "react-icons/md";
-import { NavLink, useLocation } from "react-router-dom";
+
 import { useEffect, useMemo, useState } from "react";
+import { NavLink, useLocation } from "react-router-dom";
+import { FaFacebook, FaInstagram, FaWhatsapp } from "react-icons/fa";
+import { FaBars, FaLocationDot, FaXmark } from "react-icons/fa6";
+import { MdEmail } from "react-icons/md";
 
 /**
- * The header for the website
+ * The header for the website.
  *
- * @component
- * @returns The rendered header component.
+ * - Desktop: contact block on the left, title centered, social buttons on the right.
+ * - Mobile: a full-screen, non-scrollable menu overlay that includes nav, contact, and social links.
  */
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -21,13 +24,23 @@ export default function Header() {
     setIsMobileMenuOpen(false);
   }, [location.pathname]);
 
+  // Prevent the page behind the menu from scrolling when the full-screen menu is open.
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isMobileMenuOpen]);
+
   const navItems = useMemo(
     () => [
       { to: "/home", label: "Home" },
       { to: "/aftercare", label: "Aftercare" },
       { to: "/preschool", label: "Preschool" },
       { to: "/contact", label: "Contact" },
-      { to: "/enquire", label: "Enquire" },
     ],
     [],
   );
@@ -37,7 +50,7 @@ export default function Header() {
       {/* Desktop header */}
       <div className="header desktopHeader">
         <div className="headerLeft">
-          <h2 className="xCol">Welcome to</h2>
+          <ContactBlock />
         </div>
 
         <div className="headerCenter">
@@ -45,7 +58,7 @@ export default function Header() {
         </div>
 
         <div className="headerRight">
-          <ContactBlock />
+          <SocialButtons />
         </div>
       </div>
 
@@ -54,47 +67,64 @@ export default function Header() {
 
       {/* Mobile header + burger menu */}
       <div className="mobileHeader">
-        <div className="mobileTaskbar">
-          <Title compact />
-          <button
-            type="button"
-            className="burger"
-            aria-label={
-              isMobileMenuOpen
-                ? "Close navigation menu"
-                : "Open navigation menu"
-            }
-            aria-expanded={isMobileMenuOpen}
-            onClick={() => setIsMobileMenuOpen((v) => !v)}
-          >
-            {isMobileMenuOpen ? <FaXmark size={22} /> : <FaBars size={22} />}
-          </button>
-        </div>
-
-        {isMobileMenuOpen ? (
-          <div className="mobileNavBlock">
-            <nav className="nav" aria-label="Mobile navigation">
-              {navItems.map(({ to, label }) => (
-                <NavLink
-                  key={to}
-                  to={to}
-                  className={({ isActive }) =>
-                    isActive ? "navButton navSelected" : "navButton"
-                  }
-                >
-                  {label}
-                </NavLink>
-              ))}
-            </nav>
+        {!isMobileMenuOpen ? (
+          <div className="mobileMenuTopbar">
+            <Title compact />
+            <button
+              type="button"
+              className="burger"
+              aria-label="Open navigation menu"
+              aria-expanded={false}
+              onClick={() => setIsMobileMenuOpen(true)}
+            >
+              <FaBars size={22} />
+            </button>
           </div>
-        ) : null}
+        ) : (
+          <div className="mobileMenuOverlay" role="dialog" aria-modal="true">
+            <div className="mobileMenuTopbar">
+              <Title compact />
+              <button
+                type="button"
+                className="burger"
+                aria-label="Close navigation menu"
+                aria-expanded
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <FaXmark size={22} />
+              </button>
+            </div>
+
+            <div className="mobileMenuContent">
+              <nav className="nav" aria-label="Mobile navigation">
+                {navItems.map(({ to, label }) => (
+                  <NavLink
+                    key={to}
+                    to={to}
+                    className={({ isActive }) =>
+                      isActive ? "navButton navSelected" : "navButton"
+                    }
+                  >
+                    {label}
+                  </NavLink>
+                ))}
+              </nav>
+              <div className="mobileMenuContact">
+                <ContactBlock />
+              </div>
+              <div className="mobileMenuSocial">
+                <SocialButtons />
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </header>
   );
 }
 
 /**
- * Title of the website
+ * Title of the website.
  */
 function Title({ compact = false }: { compact?: boolean }) {
   return (
@@ -108,15 +138,22 @@ function Title({ compact = false }: { compact?: boolean }) {
 }
 
 /**
- * Contact information for the owner
+ * Contact information for the owner.
  */
 function ContactBlock() {
   return (
     <div className="titleGroup">
-      <h3 className="contactBlock">
-        <FaPhone />
-        083 384 0914
-      </h3>
+      <a
+        className="contactBlock"
+        href="https://wa.me/27833840914"
+        target="_blank"
+        rel="noreferrer"
+      >
+        <h3 className="contactBlock">
+          <FaWhatsapp />
+          Enquire via Whatsapp
+        </h3>
+      </a>
 
       <a href="mailto:vanessa@littleExplorers.co.za" className="contactBlock">
         <h3 className="contactBlock">
@@ -134,7 +171,40 @@ function ContactBlock() {
 }
 
 /**
- * The navigation area for the header
+ * Social links for the site.
+ */
+function SocialButtons() {
+  return (
+    <div className="socialButtons titleGroup" aria-label="Social links">
+      <a
+        href="https://www.facebook.com/LittleExplorersAftercareandPreschool"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Facebook"
+        title="Facebook"
+      >
+        <h2 className="locationBlock">
+          <FaFacebook size={22} /> Facebook
+        </h2>
+      </a>
+
+      <a
+        href="https://www.instagram.com/little.explorers.za/"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Instagram"
+        title="Instagram"
+      >
+        <h2 className="locationBlock">
+          <FaInstagram size={22} /> Instagram
+        </h2>
+      </a>
+    </div>
+  );
+}
+
+/**
+ * The navigation area for the header.
  */
 function NavArea({
   navItems,

@@ -4,7 +4,6 @@
   display: flex;
   align-items: stretch;
   width: 100%;
-  max-width: 1200px;
   margin: 0 auto;
   position: relative;
   gap: 0;
@@ -13,7 +12,6 @@
 /* Equal-width pages */
 .book__page {
   flex: 1 1 0;
-  min-height: 520px;
   position: relative;
 
   /* paper base must be opaque so backgrounds don't bleed through */
@@ -41,11 +39,12 @@
   position: relative;
   z-index: 2;
   padding: 28px 26px;
+  min-height: 520px;
 }
 
 /* soften the inner corners near the spine a bit */
 .book__page--left {
-  margin-right: -10px; /* overlap into the spine */
+  margin-right: 0px; /* overlap into the spine */
   border-top-right-radius: 10px;
   border-bottom-right-radius: 10px;
 

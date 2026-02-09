@@ -1,0 +1,52 @@
+navFill {
+  width: 100%;
+  display: flex;
+  gap: 1rem;
+}
+
+/* Mobile: show a compact previous/current/next selector */
+.collectionMobileNav {
+  width: 100%;
+  display: flex;
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.collectionMobileNav .collectionCurrentButton {
+  flex: 1;
+  width: 100%;
+}
+
+.collectionMobileNav .collectionArrowButton {
+  flex: 0 0 auto;
+  width: 3.4rem;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.collectionMobileNav .collectionArrowButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
+}
+
+/* Make all buttons share the row evenly + fill available width */
+.navFill .navButton,
+.navFill .navSelected,
+.navFill .navSelectedBlue {
+  flex: 1;
+  width: 100%;
+}
+
+/* Blue selected state (same shape/shadow as .navSelected, but blue) */
+.navSelectedBlue {
+  background-color: var(--btn-color);
+  border-color: var(--btn-border);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.18),
+    0 5px 0 rgba(0, 0, 0, 0.22),
+    0 10px 18px rgba(0, 0, 0, 0.18),
+    0 0 16px rgba(255, 255, 255, 0.65);
+}
