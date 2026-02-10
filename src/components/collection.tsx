@@ -37,20 +37,33 @@ function useMediaQuery(query: string) {
     if (typeof window === "undefined") return;
 
     const mql = window.matchMedia(query);
-    const handler = (e: MediaQueryListEvent) => setMatches(e.matches);
 
+    // Initial sync
     setMatches(mql.matches);
 
-    if ("addEventListener" in mql) {
-      mql.addEventListener("change", handler);
-      return () => mql.removeEventListener("change", handler);
+    const handler = (e: MediaQueryListEvent) => setMatches(e.matches);
+
+    // TS-safe feature detection (prevents mql becoming `never` in the else branch)
+    const add = (mql as any).addEventListener as
+      | undefined
+      | ((type: string, listener: (ev: any) => void) => void);
+    const remove = (mql as any).removeEventListener as
+      | undefined
+      | ((type: string, listener: (ev: any) => void) => void);
+
+    if (typeof add === "function" && typeof remove === "function") {
+      add.call(mql, "change", handler);
+      return () => remove.call(mql, "change", handler);
     }
 
-    // Safari fallback.
+    // Safari fallback (deprecated, but still exists on some older browsers)
     // eslint-disable-next-line deprecation/deprecation
-    mql.addListener(handler);
+    (mql as any).addListener(handler);
     // eslint-disable-next-line deprecation/deprecation
-    return () => mql.removeListener(handler);
+    return () => {
+      // eslint-disable-next-line deprecation/deprecation
+      (mql as any).removeListener(handler);
+    };
   }, [query]);
 
   return matches;
@@ -197,24 +210,48 @@ export default function Collection({ base, contents }: Props) {
         </>
       ) : (
         <>
-          <div className="nav navFill">
-            {contents.map((c) => {
-              const isSelected = current.url === c.url;
+          <div
+            className="collectionDesktopNav"
+            role="navigation"
+            aria-label="Section selector"
+          >
+            <button
+              type="button"
+              className="navButton collectionArrowButton"
+              onClick={goPrev}
+              aria-label="Previous section"
+            >
+              <FaChevronLeft />
+            </button>
 
-              return (
-                <button
-                  key={c.url}
-                  type="button"
-                  onClick={() => goToUrl(c.url)}
-                  aria-current={isSelected ? "page" : undefined}
-                  className={
-                    isSelected ? "navButton navSelectedBlue" : "navButton"
-                  }
-                >
-                  {c.name}
-                </button>
-              );
-            })}
+            <div className="nav navFill">
+              {contents.map((c) => {
+                const isSelected = current.url === c.url;
+
+                return (
+                  <button
+                    key={c.url}
+                    type="button"
+                    onClick={() => goToUrl(c.url)}
+                    aria-current={isSelected ? "page" : undefined}
+                    className={
+                      isSelected ? "navButton navSelectedBlue" : "navButton"
+                    }
+                  >
+                    {c.name}
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              className="navButton collectionArrowButton"
+              onClick={goNext}
+              aria-label="Next section"
+            >
+              <FaChevronRight />
+            </button>
           </div>
 
           <div style={{ marginTop: 18 }}>

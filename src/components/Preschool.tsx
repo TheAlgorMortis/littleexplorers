@@ -1,5 +1,7 @@
 import "./Bodies.css";
 import { useNavigate } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
+import { useLocation, useParams } from "react-router-dom";
 import {
   FaApple,
   FaClipboardList,
@@ -22,12 +24,38 @@ import Collection from "./collection";
  * as a paged {@link Book}.
  */
 export default function Preschool() {
+  const { bookUrl } = useParams();
+  const location = useLocation();
+
+  const tmap: Record<string, string> = {
+    "general-info": "",
+    activities: "Activities | ",
+  };
+
+  const canonical = `${window.location.origin}${location.pathname}`;
+  const title = bookUrl
+    ? `${tmap[bookUrl]}Preschool | Little Explorers | Durbanville`
+    : "Preschool | Little Explorers Aftercare and Preschool | Durbanvile";
+  const description =
+    "Preschool located in Valmary Park. Enquire at 083 384 0914. The best love and care for your children.";
   const contents = [
     { name: "General Info", url: "general-info", content: <PreschoolHome /> },
     { name: "Activities", url: "activities", content: <PreschoolActivities /> },
   ];
 
-  return <Collection base="preschool" contents={contents} />;
+  return (
+    <>
+      <Helmet>
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonical} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+      </Helmet>
+      <Collection base="preschool" contents={contents} />;
+    </>
+  );
 }
 
 /**
@@ -100,38 +128,45 @@ function PreschoolHome() {
     <>
       <H2 icon={<FaClock />}>Preschool Hours</H2>
 
-      <h3 className="largetext">
-        Children to PLEASE be at school by the LATEST 9:00am
-      </h3>
-
       <p>
         Starting times are a "not-before" time, and ending times are a
         "not-after" time.{" "}
       </p>
 
-      <h4>Morning Arrival</h4>
-      <p className="secPoint">
-        <FaClock />
-        7:00
-      </p>
+      <div className="flexRow">
+        <h3>
+          <FaClock /> SCHOOL OPENS:
+        </h3>
+        <h2>7:00</h2>
+      </div>
 
-      <h4>HALF DAY DEPARTURE:</h4>
-      <p className="secPoint">
-        <FaClock />
-        12.00
-      </p>
+      <div className="flexRow">
+        <h3>
+          <FaClock /> PRESCHOOL DAY STARTS:
+        </h3>
+        <h2>9:00</h2>
+      </div>
 
-      <h4>3/4 DAY DEPARTURE:</h4>
-      <p className="secPoint">
-        <FaClock />
-        15.00
-      </p>
+      <div className="flexRow">
+        <h3>
+          <FaClock /> HALF DAY DEPARTURE:
+        </h3>
+        <h2>12:00</h2>
+      </div>
 
-      <h4>FULL DAY DEPARTURE:</h4>
-      <p className="secPoint">
-        <FaClock />
-        up to 18.00
-      </p>
+      <div className="flexRow">
+        <h3>
+          <FaClock /> 3/4 DAY DEPARTURE:
+        </h3>
+        <h2>15:00</h2>
+      </div>
+
+      <div className="flexRow">
+        <h3>
+          <FaClock /> FULL DAY DEPARTURE:
+        </h3>
+        <h2>18:00</h2>
+      </div>
 
       <p>
         You may collect your child/ren at any time during the course of the
@@ -141,7 +176,11 @@ function PreschoolHome() {
     </>
   );
 
-  return <Book left={leftside} right={rightside} />;
+  return (
+    <>
+      <Book left={leftside} right={rightside} />
+    </>
+  );
 }
 
 /**

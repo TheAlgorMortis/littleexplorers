@@ -132,7 +132,7 @@ function Title({ compact = false }: { compact?: boolean }) {
       <h1 className="title">
         little e<span className="title-red">x</span>plorers{" "}
       </h1>
-      <h2 className="xCol"> AFTERCARE AND PRESCHOOL </h2>
+      <h2 className="subtitle"> AFTERCARE AND PRESCHOOL </h2>
     </div>
   );
 }
@@ -175,7 +175,7 @@ function ContactBlock() {
  */
 function SocialButtons() {
   return (
-    <div className="socialButtons titleGroup" aria-label="Social links">
+    <div className="socialButtons" aria-label="Social links">
       <a
         href="https://www.facebook.com/LittleExplorersAftercareandPreschool"
         target="_blank"

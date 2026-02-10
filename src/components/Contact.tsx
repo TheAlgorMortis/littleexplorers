@@ -10,8 +10,9 @@ import {
 } from "react-icons/fa";
 
 import Book from "./book";
-import Collection from "./collection";
 import H2 from "./H2";
+import { Helmet } from "react-helmet-async";
+import { useLocation } from "react-router-dom";
 
 /**
  * Top-level Contact page component.
@@ -20,7 +21,27 @@ import H2 from "./H2";
  * in a two-page {@link Book} layout.
  */
 export default function Contact() {
-  return <ContactDetails />;
+  const location = useLocation();
+  const canonical = `${window.location.origin}${location.pathname}`;
+  const title =
+    "Contact | Little Explorers Aftercare and Preschool | Durbanville";
+  const description =
+    "Centrally located in Valmary Park. Enquire at 083 384 0914. The best love and care for your children.";
+
+  return (
+    <>
+      <Helmet>
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonical} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+      </Helmet>
+
+      <ContactDetails />
+    </>
+  );
 }
 
 /**

@@ -1,5 +1,7 @@
 import "./Bodies.css";
 import { useNavigate } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
+import { useLocation, useParams } from "react-router-dom";
 import {
   FaApple,
   FaBook,
@@ -25,6 +27,21 @@ import H2 from "./H2";
  * as a paged {@link Book}.
  */
 export default function Aftercare() {
+  const { bookUrl } = useParams();
+  const location = useLocation();
+
+  const tmap: Record<string, string> = {
+    "general-info": "",
+    homework: "Homework | ",
+    transport: "Transport | ",
+  };
+
+  const canonical = `${window.location.origin}${location.pathname}`;
+  const title = bookUrl
+    ? `${tmap[bookUrl]}Aftercare | Little Explorers | Durbanville`
+    : "Aftercare | Little Explorers Aftercare and Preschool | Durbanvile";
+  const description =
+    "Aftercare located in Valmary Park. Enquire at 083 384 0914. The best love and care for your children.";
   const contents = [
     { name: "General Info", url: "general-info", content: <Welcome /> },
     {
@@ -35,7 +52,19 @@ export default function Aftercare() {
     { name: "Transport", url: "transport", content: <AcTransport /> },
   ];
 
-  return <Collection base="aftercare" contents={contents} />;
+  return (
+    <>
+      <Helmet>
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonical} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+      </Helmet>
+      <Collection base="aftercare" contents={contents} />;
+    </>
+  );
 }
 
 /**

@@ -19,6 +19,15 @@
   justify-content: center;
 }
 
+.multiLineCell div {
+  padding: 0.25rem 0;
+}
+
+/* keep divider */
+.multiLineCell div:not(:last-child) {
+  border-bottom: 1px solid black;
+}
+
 .standout {
   outline: none;
   -webkit-border-radius: 4px;
@@ -80,23 +89,31 @@
   background-color: #fff;
 }
 .tabular {
-  table-layout: auto;
-  border-collapse: collapse;
-  empty-cells: show;
   width: 97%;
   margin: 5px auto;
-  border: solid 1px #ccc;
+  border-collapse: collapse;
+  table-layout: fixed; /* makes column widths stable across tables */
+  border: 2px solid black; /* consistent outer border */
 }
+
+/* consistent borders + padding */
+.tabular th,
 .tabular td {
-  padding: 2px;
-  font-size: 1em;
+  border: 2px solid black; /* consistent weight everywhere */
+  padding: 0.6rem 0.8rem; /* consistent spacing */
+  vertical-align: top; /* helps multiLineCell align nicely */
 }
+
+/* header styling */
 .tabular th {
-  padding: 2px;
-  font-size: 1.2em;
-  color: #000;
-  font-weight: bolder;
+  font-size: 1.1em;
+  font-weight: 800;
   text-align: left;
+}
+
+/* body cells */
+.tabular td {
+  font-size: 1em;
 }
 
 /* Blocks for sections */
@@ -127,7 +144,7 @@
 /* Blocks for sections */
 .secPoint {
   font-weight: 400;
-  align-items: center;
+  align-items: start;
   color: var(--fg-color);
   /* border: 3px solid var(--btn-color); */
   /* padding-left: 1rem; */
@@ -143,6 +160,9 @@
     background 0.2s,
     transform 0.1s;
   flex-grow: 1;
+}
+.secPoint svg {
+  margin-top: 4px; /* adjust until it looks right */
 }
 
 .quote {

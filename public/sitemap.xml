@@ -1,0 +1,30 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://littleexplorers.co.za/home</loc>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Home sections -->
+  <url><loc>https://littleexplorers.co.za/home/welcome</loc><changefreq>yearly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://littleexplorers.co.za/home/term-dates</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://littleexplorers.co.za/home/daily</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://littleexplorers.co.za/home/formalities</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://littleexplorers.co.za/home/website-info</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+
+  <!-- Aftercare -->
+  <url><loc>https://littleexplorers.co.za/aftercare</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://littleexplorers.co.za/aftercare/general-info</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://littleexplorers.co.za/aftercare/homework</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://littleexplorers.co.za/aftercare/transport</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
+
+  <!-- Preschool -->
+  <url><loc>https://littleexplorers.co.za/preschool</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://littleexplorers.co.za/preschool/general-info</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://littleexplorers.co.za/preschool/activities</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
+
+  <!-- Contact -->
+  <url><loc>https://littleexplorers.co.za/contact</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
+</urlset>

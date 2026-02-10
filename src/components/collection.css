@@ -17,14 +17,25 @@ navFill {
   width: 100%;
 }
 
-.collectionMobileNav .collectionArrowButton {
+/* Desktop: arrows on either side of the row */
+.collectionDesktopNav {
+  width: 100%;
+  display: flex;
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.collectionDesktopNav .navFill {
+  flex: 1;
+}
+.collectionArrowButton {
   flex: 0 0 auto;
   width: 3.4rem;
   padding-left: 0;
   padding-right: 0;
 }
 
-.collectionMobileNav .collectionArrowButton:disabled {
+.collectionArrowButton:disabled {
   opacity: 0.45;
   cursor: not-allowed;
   transform: none;

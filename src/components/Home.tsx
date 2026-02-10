@@ -1,13 +1,14 @@
 import "./Bodies.css";
+import { Helmet } from "react-helmet-async";
+import { useLocation, useParams } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
-import type { ReactNode } from "react";
 import { MdSmartToy } from "react-icons/md";
 import { FaHatCowboy } from "react-icons/fa6";
 import { MdFamilyRestroom } from "react-icons/md";
+import { FaThermometerEmpty } from "react-icons/fa";
+import { FaPen } from "react-icons/fa";
 import {
-  FaAllergies,
   FaApple,
-  FaBed,
   FaBook,
   FaBus,
   FaCalendarAlt,
@@ -21,18 +22,11 @@ import {
   FaMoneyBillWave,
   FaParking,
   FaPhone,
-  FaPills,
   FaPuzzlePiece,
   FaShieldAlt,
-  FaSuitcase,
   FaSun,
-  FaTag,
-  FaThermometerHalf,
-  FaTshirt,
-  FaTint,
   FaTree,
   FaUserFriends,
-  FaVirus,
   FaWhatsapp,
 } from "react-icons/fa";
 import { PiGraphBold } from "react-icons/pi";
@@ -51,6 +45,22 @@ import Collection from "./collection";
  * as a paged {@link Book} where needed.
  */
 export default function Home() {
+  const { bookUrl } = useParams();
+  const location = useLocation();
+
+  const tmap: Record<string, string> = {
+    welcome: "Welcome",
+    "term-dates": "Term Dates",
+    daily: "Day-to-day",
+    formalities: "Formalities",
+    "website-info": "Website Info",
+  };
+  const canonical = `${window.location.origin}${location.pathname}`;
+  const title = bookUrl
+    ? `${tmap[bookUrl]} | Little Explorers | Durbanville`
+    : "Little Explorers Aftercare and Preschool | Durbanvile";
+  const description =
+    "Centrally Located in Valmary Park. Enquire at 083 384 0914. The best love and care for your children.";
   const contents = [
     {
       name: "Welcome",
@@ -79,7 +89,19 @@ export default function Home() {
     },
   ];
 
-  return <Collection base="home" contents={contents} />;
+  return (
+    <>
+      <Helmet>
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonical} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+      </Helmet>
+      <Collection base="home" contents={contents} />;
+    </>
+  );
 }
 
 /**
@@ -274,16 +296,6 @@ function FormalitiesLeft() {
       <p className="secPoint">
         Please contact us if you have any questions regarding fees.
       </p>
-
-      <H2 icon={<FaExclamationTriangle />}>Staff Unavailability</H2>
-      <p className="secPoint">
-        It is possible that on the rare occasion I may need to take a few hours
-        off school to attend my own children’s school events. You will be given
-        timeous notification thereof, where you could then decide not to send
-        your child to school that day. Please be reassured that I will ensure
-        that we have enough teachers on duty who will love & care for your
-        children in the event that I am away.
-      </p>
     </>
   );
 }
@@ -316,8 +328,7 @@ function FormalitiesRight() {
       <p className="secPoint">
         PLEASE do not park in or obstruct any of my neighbour’s driveways or
         pull onto their pavements, especially the home directly across the road.
-        You are welcome to park in my driveway once the main gate is opened, but
-        please never park in front of the gate blocking people from entering or
+        Please never park in front of the gate blocking people from entering or
         leaving. When parking in the road, PLEASE park as close to the curb as
         possible to alleviate any problems with traffic flow.
       </p>
@@ -349,7 +360,7 @@ function DayToDay() {
 function DayToDayLeft() {
   return (
     <>
-      <H2 icon={<FaHeart />}>Best For Your Children</H2>
+      <H2 icon={<FaHeart />}>On The Daily</H2>
 
       <p className="secPoint">
         <MdSmartToy />
@@ -357,78 +368,18 @@ function DayToDayLeft() {
         teachers specifically request it.
       </p>
 
-      <h3>Illness</h3>
-
       <p className="secPoint">
-        <FaVirus />
+        <FaThermometerEmpty />
         Please do not bring your child to school if they are ill. There are many
         infectious diseases and we want to prevent them spreading.
       </p>
 
       <p className="secPoint">
-        <FaExclamationTriangle />
-        Please inform us if your child has been exposed to or has a contagious
-        illness, including head lice.
+        <FaThermometerEmpty />
+        If your child will be absent for the day, please let us know. A Whatsapp
+        message will suffice.
       </p>
 
-      <p className="secPoint">
-        <FaThermometerHalf />
-        If your child has a fever, they must be fever-free for 24 hours before
-        returning to school.
-      </p>
-
-      <h3>Allergies and Medication</h3>
-
-      <p className="secPoint">
-        <FaAllergies />
-        Please inform us of any allergies, including food and animals.
-      </p>
-
-      <p className="secPoint">
-        <FaPills />
-        Medication to be administered at school must be handed to the educator
-        with clear dosage instructions.
-      </p>
-
-      <p className="secPoint">
-        <FaPills />
-        Any medication found in your child’s bag or on their person must be
-        removed and given to the educator.
-      </p>
-
-      <p className="secPoint">
-        <FaPhone />
-        In the event of a medical emergency, parents will be responsible for all
-        related costs.
-      </p>
-      <h3>Clothing</h3>
-
-      <p className="secPoint">
-        <FaTshirt />
-        Ensure children are dressed appropriately for the weather and activities
-        and wear suitable footwear.
-      </p>
-
-      <p className="secPoint">
-        <FaTag />
-        Please label ALL clothing items and personal belongings.
-      </p>
-
-      <p className="secPoint">
-        <FaSuitcase /> A spare set of clothing must be supplied and kept at
-        school at all times.
-      </p>
-    </>
-  );
-}
-
-/**
- * Right page for {@link DayToDay}.
- */
-function DayToDayRight() {
-  return (
-    <>
-      <h3>Outdoor Safety</h3>
       <p className="secPoint">
         <FaSun />
         Please apply sunscreen to your children before they come to school.
@@ -447,32 +398,25 @@ function DayToDayRight() {
         If children do not have a hat or are not wearing sunscreen, they will
         not be allowed to play outside.
       </p>
-      <H2 icon={<FaSuitcase />}>What To Pack</H2>
+    </>
+  );
+}
 
+/**
+ * Right page for {@link DayToDay}.
+ */
+function DayToDayRight() {
+  return (
+    <>
+      <H2 icon={<FaPen />}>Assessments</H2>
       <p className="secPoint">
-        <FaTint /> A clearly labelled water bottle
-      </p>
-
-      <p className="secPoint">
-        <FaSuitcase />
-        Spare clothes
-      </p>
-
-      <p className="secPoint">
-        <FaPills />
-        Nappies and wipes (if required)
-      </p>
-
-      <p className="secPoint">
-        <FaBed /> A blanket (if your child sleeps)
-      </p>
-
-      <p className="secPoint">
-        <FaSun /> A hat and sunscreen
-      </p>
-
-      <p className="secPoint">
-        <FaApple /> A mid-morning snack (keep these healthy and nut-free)
+        Assessments of your children are on-going. Progress Reports for the 4 to
+        5 year old’s are issued at the end of every year, and Parent
+        Appointments are set up in the last term of the year if you so wish.
+        Should you however have ANY CONCERNS during the year, PLEASE come and
+        address them with me. I too will make contact with you if I find any
+        problem areas with your children in my capacity as a teacher, and make
+        recommendation depending on the problem area noticed.
       </p>
 
       <H2 icon={<FaBirthdayCake />}>Birthdays</H2>
@@ -580,59 +524,51 @@ function TermDates() {
         <tbody>
           <tr className="backgreen">
             <td>Term 1</td>
-            <td>
-              Saturday 21 March
-              <br />
-              Tuesday 21 March
-              <br />
-              Friday 3 April
+
+            <td className="multiLineCell">
+              <div>Saturday 21 March</div>
+              <div>Tuesday 21 March</div>
+              <div>Friday 3 April</div>
             </td>
-            <td>
-              Human Rights Day
-              <br />
-              Good Friday
-              <br />
-              Family Day
+
+            <td className="multiLineCell">
+              <div>Human Rights Day</div>
+              <div>Good Friday</div>
+              <div>Family Day</div>
             </td>
           </tr>
 
           <tr className="backblue">
             <td>Term 2</td>
-            <td>
-              Monday 27 April
-              <br />
-              Friday 1 May
-              <br />
-              Monday 15 June
-              <br />
-              Tuesday 16 June
+
+            <td className="multiLineCell">
+              <div>Monday 27 April</div>
+              <div>Friday 1 May</div>
+              <div>Monday 15 June</div>
+              <div>Tuesday 16 June</div>
             </td>
-            <td>
-              Workers Day
-              <br />
-              WCED School Holiday
-              <br />
-              Workers Day
-              <br />
-              Youth Day
+
+            <td className="multiLineCell">
+              <div>Workers Day</div>
+              <div>WCED School Holiday</div>
+              <div>Workers Day</div>
+              <div>Youth Day</div>
             </td>
           </tr>
 
           <tr className="backpink">
             <td>Term 3</td>
-            <td>
-              Sunday 09 August
-              <br />
-              Monday 10 August
-              <br />
-              Thursday 24 September
+
+            <td className="multiLineCell">
+              <div>Sunday 09 August</div>
+              <div>Monday 10 August</div>
+              <div>Thursday 24 September</div>
             </td>
-            <td>
-              National Women’s Day
-              <br />
-              Public Holiday
-              <br />
-              Heritage Day
+
+            <td className="multiLineCell">
+              <div>National Women’s Day</div>
+              <div>Public Holiday</div>
+              <div>Heritage Day</div>
             </td>
           </tr>
         </tbody>
@@ -677,14 +613,14 @@ function WebsiteInfo() {
   const rightside = (
     <>
       <H2 icon={<MdFamilyRestroom />}>Help Us Improve</H2>
-      <h3> A Generational project </h3>
+      <h3> A Generational Project </h3>
       <p>
         This website started as an ongoing labour of love by Douglas Reid, the
         husband of the school owner, who maintained it from its origin up until
         2026. As of early 2026, Dylan Reid, the son of the school owner,
         renovated the site and ported it to modern technologies.
       </p>
-      <h3>Comments or suggestions</h3>
+      <h3>Comments or Suggestions</h3>
       <p>
         If you have any comments or suggestions for improved or additional
         content please feel free to advise us using the email address published
