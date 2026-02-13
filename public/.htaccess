@@ -1,11 +1,9 @@
-
 RewriteEngine On
-RewriteBase /djrv1/
 
-# Serve existing files/folders normally (assets, images, etc.)
-RewriteCond %{REQUEST_FILENAME} -f [OR]
-RewriteCond %{REQUEST_FILENAME} -d
-RewriteRule ^ - [L]
+# If you're deploying under the domain root for that subdomain, keep RewriteBase /
+RewriteBase /
 
-# Otherwise, send everything to the SPA entry
+# React Router SPA fallback
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ index.html [L]

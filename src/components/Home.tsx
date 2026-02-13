@@ -523,53 +523,49 @@ function TermDates() {
       <table className="tabular standout">
         <tbody>
           <tr className="backgreen">
-            <td>Term 1</td>
-
-            <td className="multiLineCell">
-              <div>Saturday 21 March</div>
-              <div>Tuesday 21 March</div>
-              <div>Friday 3 April</div>
-            </td>
-
-            <td className="multiLineCell">
-              <div>Human Rights Day</div>
-              <div>Good Friday</div>
-              <div>Family Day</div>
-            </td>
+            <td rowSpan={3}>Term 1</td>
+            <td>Saturday 21 March</td>
+            <td>Human Rights Day</td>
+          </tr>
+          <tr className="backgreen">
+            <td>Friday 3 April</td>
+            <td>Good Friday</td>
+          </tr>
+          <tr className="backgreen">
+            <td>Monday 6 April</td>
+            <td>Family Day</td>
           </tr>
 
           <tr className="backblue">
-            <td>Term 2</td>
-
-            <td className="multiLineCell">
-              <div>Monday 27 April</div>
-              <div>Friday 1 May</div>
-              <div>Monday 15 June</div>
-              <div>Tuesday 16 June</div>
-            </td>
-
-            <td className="multiLineCell">
-              <div>Workers Day</div>
-              <div>WCED School Holiday</div>
-              <div>Workers Day</div>
-              <div>Youth Day</div>
-            </td>
+            <td rowSpan={4}>Term 2</td>
+            <td>Monday 27 April</td>
+            <td>Freedom Day</td>
+          </tr>
+          <tr className="backblue">
+            <td>Friday 1 May</td>
+            <td>Workers Day</td>
+          </tr>
+          <tr className="backblue">
+            <td>Monday 15 June</td>
+            <td>School Holiday</td>
+          </tr>
+          <tr className="backblue">
+            <td>Tuesday 16 June</td>
+            <td>Youth Day</td>
           </tr>
 
           <tr className="backpink">
-            <td>Term 3</td>
-
-            <td className="multiLineCell">
-              <div>Sunday 09 August</div>
-              <div>Monday 10 August</div>
-              <div>Thursday 24 September</div>
-            </td>
-
-            <td className="multiLineCell">
-              <div>National Women’s Day</div>
-              <div>Public Holiday</div>
-              <div>Heritage Day</div>
-            </td>
+            <td rowSpan={3}>Term 3</td>
+            <td>Sunday 9 August</td>
+            <td>National Women’s Day</td>
+          </tr>
+          <tr className="backpink">
+            <td>Monday 10 August</td>
+            <td>Public Holiday</td>
+          </tr>
+          <tr className="backpink">
+            <td>Thursday 24 September</td>
+            <td>Heritage Day</td>
           </tr>
         </tbody>
       </table>
