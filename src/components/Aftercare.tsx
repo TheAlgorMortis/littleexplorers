@@ -11,6 +11,7 @@ import {
   FaFutbol,
   FaGraduationCap,
   FaInfoCircle,
+  FaClock,
   FaPuzzlePiece,
   FaTree,
 } from "react-icons/fa";
@@ -117,6 +118,10 @@ function Welcome() {
       <p className="secPoint">
         <FaTree />
         Outdoor play &amp; exploration encouraged
+      </p>
+      <p className="secPoint">
+        <FaClock />
+        Pickup: 18:00 latest on Monday to Thursday, 17:30 latest on Friday
       </p>
 
       <H2 icon={<FaExclamationTriangle />}>Please Note</H2>

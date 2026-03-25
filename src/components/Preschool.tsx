@@ -163,9 +163,15 @@ function PreschoolHome() {
 
       <div className="flexRow">
         <h3>
-          <FaClock /> FULL DAY DEPARTURE:
+          <FaClock /> MON-THURS CLOSING TIME:
         </h3>
         <h2>18:00</h2>
+      </div>
+      <div className="flexRow">
+        <h3>
+          <FaClock /> FRIDAY CLOSING TIME:
+        </h3>
+        <h2>17:30</h2>
       </div>
 
       <p>
