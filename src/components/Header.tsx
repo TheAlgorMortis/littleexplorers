@@ -37,9 +37,9 @@ export default function Header() {
 
   const navItems = useMemo(
     () => [
-      { to: "/home", label: "Home" },
-      { to: "/aftercare", label: "Aftercare" },
-      { to: "/preschool", label: "Preschool" },
+      { to: "/home/welcome", label: "Home" },
+      { to: "/aftercare/general-info", label: "Aftercare" },
+      { to: "/preschool/general-info", label: "Preschool" },
       { to: "/contact", label: "Contact" },
     ],
     [],
@@ -101,9 +101,7 @@ export default function Header() {
                   <NavLink
                     key={to}
                     to={to}
-                    className={({ isActive }) =>
-                      isActive ? "navButton navSelected" : "navButton"
-                    }
+                    className={navClassName(to, location.pathname)}
                   >
                     {label}
                   </NavLink>
@@ -211,6 +209,8 @@ function NavArea({
 }: {
   navItems: Array<{ to: string; label: string }>;
 }) {
+  const { pathname } = useLocation();
+
   return (
     <div className="navGroup">
       <nav className="nav" aria-label="Primary navigation">
@@ -218,9 +218,7 @@ function NavArea({
           <NavLink
             key={to}
             to={to}
-            className={({ isActive }) =>
-              isActive ? "navButton navSelected" : "navButton"
-            }
+            className={navClassName(to, pathname)}
           >
             {label}
           </NavLink>
@@ -228,4 +226,10 @@ function NavArea({
       </nav>
     </div>
   );
+}
+
+function navClassName(destination: string, pathname: string) {
+  return destination.split("/")[1] === pathname.split("/")[1]
+    ? "navButton navSelected"
+    : "navButton";
 }

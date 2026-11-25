@@ -1,3 +1,4 @@
+import { useState } from "react";
 import "./Bodies.css";
 import { Helmet } from "react-helmet-async";
 import { useLocation, useParams } from "react-router-dom";
@@ -175,7 +176,7 @@ function WhatWeOffer() {
     <>
       <div className="flexRow">
         <H2 icon={<FaBus />}>Aftercare</H2>
-        <h3> - Grade R, RR, 1-3</h3>
+        <h3> - Grade R, RR, 1-4</h3>
       </div>
 
       <p className="secPoint">
@@ -434,141 +435,206 @@ function DayToDayRight() {
  *
  * This renders a two-page {@link Book} layout.
  */
+const termSchedules = {
+  2026: {
+    terms: [
+      ["Term 1", "Wednesday 14 January", "Friday 27 March"],
+      ["Term 2", "Wednesday 8 April", "Friday 26 June"],
+      ["Term 3", "Tuesday 21 July", "Wednesday 23 September"],
+      ["Term 4", "Tuesday 6 October", "Friday 9 December"],
+    ],
+    holidayClub: [
+      ["Summer", "Monday 12 January", "Tuesday 13 January"],
+      ["Autumn", "Monday 30 March", "Tuesday 7 April"],
+      ["Winter", "Monday 29 June", "Monday 20 July"],
+      ["Spring", "Friday 25 September", "Monday 5 October"],
+      ["Summer", "Thursday 10 December", "Monday 15 December"],
+    ],
+  },
+  2027: {
+    terms: [
+      ["Term 1", "Wednesday 13 January", "Friday 19 March"],
+      ["Term 2", "Tuesday 6 April", "Friday 25 June"],
+      ["Term 3", "Tuesday 20 July", "Wednesday 22 September"],
+      ["Term 4", "Tuesday 5 October", "Wednesday 8 December"],
+    ],
+    holidayClub: [
+      ["Summer", "Monday 11 January", "Tuesday 12 January"],
+      ["Autumn", "Tuesday 23 March", "Monday 5 April"],
+      ["Winter", "Monday 28 June", "Monday 19 July"],
+      ["Spring", "Thursday 23 September", "Monday 4 October"],
+      ["Summer", "Thursday 9 December", "Wednesday 15 December"],
+    ],
+  },
+};
+
+function DateTable({
+  title,
+  label,
+  rows,
+  year,
+}: {
+  title: string;
+  label: string;
+  rows: string[][];
+  year: number;
+}) {
+  return (
+    <section>
+      <h3>{title}</h3>
+      <table className={`tabular standout term-dates-table term-dates-table--${label.toLowerCase()}`} aria-label={title}>
+        <thead>
+          <tr>
+            <th scope="col">{label}</th>
+            <th scope="col">First Day</th>
+            <th scope="col">Last Day</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([name, firstDay, lastDay]) => (
+            <tr key={firstDay}>
+              <td>{name}</td>
+              <td>{firstDay} {year}</td>
+              <td>{lastDay} {year}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  );
+}
+
 function TermDates() {
+  const [year, setYear] = useState<2026 | 2027>(2027);
+  const schedule = termSchedules[year];
+  const otherYear = year === 2027 ? 2026 : 2027;
   const leftside = (
     <>
-      <H2 icon={<FaCalendarAlt />}>Little Explorers Term Dates 2026</H2>
+      <H2 icon={<FaCalendarAlt />}>Little Explorers Term Dates {year}</H2>
+
+      <button className="outerButton" onClick={() => setYear(otherYear)}>
+        View {otherYear} dates
+      </button>
 
       <p>
         The Term Dates for Little Explorers Aftercare and Preschool are
-        established per the Government School Terms specifically Fairmont High
+        established per the Government School Terms, specifically Fairmont High
         School.
       </p>
 
-      <table className="tabular standout">
-        <tbody>
-          <tr className="backpurple">
-            <th>Term</th>
-            <th>First Day</th>
-            <th>Last Day</th>
-          </tr>
-
-          <tr className="backorange">
-            <td>Holiday Club</td>
-            <td>Monday 12 January</td>
-            <td>Tuesday 13 January</td>
-          </tr>
-
-          <tr className="backgreen">
-            <td>Term 1</td>
-            <td>Wednesday 14 January</td>
-            <td>Friday 27 March</td>
-          </tr>
-
-          <tr className="backgreen">
-            <td>Holiday Club</td>
-            <td>Monday 30 March</td>
-            <td>Tuesday 7 April</td>
-          </tr>
-
-          <tr className="backblue">
-            <td>Term 2</td>
-            <td>Wednesday 8 April</td>
-            <td>Friday 26 June</td>
-          </tr>
-
-          <tr className="backblue">
-            <td>Holiday Club</td>
-            <td>Monday 29 June</td>
-            <td>Monday 20 July</td>
-          </tr>
-
-          <tr className="backpink">
-            <td>Term 3</td>
-            <td>Tuesday 21 July</td>
-            <td>Wednesday 23 September</td>
-          </tr>
-
-          <tr className="backpink">
-            <td>Holiday Club</td>
-            <td>Friday 25 September</td>
-            <td>Monday 5 October</td>
-          </tr>
-
-          <tr className="backred">
-            <td>Term 4</td>
-            <td>Tuesday 6 October</td>
-            <td>Friday 9 December</td>
-          </tr>
-
-          <tr className="backred">
-            <td>Holiday Club</td>
-            <td>Thursday 10 December</td>
-            <td>Monday 15 December</td>
-          </tr>
-        </tbody>
-      </table>
+      <DateTable title="School Terms" label="Term" rows={schedule.terms} year={year} />
+      <DateTable title="Holiday Club" label="Season" rows={schedule.holidayClub} year={year} />
     </>
   );
 
   const rightside = (
     <>
-      <H2 icon={<FaCalendarAlt />}>Public Holidays</H2>
+      <H2 icon={<FaCalendarAlt />}>Public Holidays {year}</H2>
 
       <p>
         The school is closed on ALL Public holidays as well as on a Friday or
         Monday should a Public Holiday fall on a Thursday or Tuesday.
       </p>
 
-      <table className="tabular standout">
-        <tbody>
-          <tr className="backgreen">
-            <td rowSpan={3}>Term 1</td>
-            <td>Saturday 21 March</td>
-            <td>Human Rights Day</td>
-          </tr>
-          <tr className="backgreen">
-            <td>Friday 3 April</td>
-            <td>Good Friday</td>
-          </tr>
-          <tr className="backgreen">
-            <td>Monday 6 April</td>
-            <td>Family Day</td>
-          </tr>
+      {year === 2027 ? (
+          <table className="tabular standout term-dates-table">
+            <tbody>
+              <tr className="date-tint-green">
+                <td rowSpan={4}>Autumn / Term 1</td>
+                <td>Sunday 21 March {year}</td>
+                <td>Human Rights Day</td>
+              </tr>
+              <tr className="date-tint-green">
+                <td>Monday 22 March {year}</td>
+                <td>Public Holiday</td>
+              </tr>
+              <tr className="date-tint-green">
+                <td>Friday 26 March {year}</td>
+                <td>Good Friday</td>
+              </tr>
+              <tr className="date-tint-green">
+                <td>Monday 29 March {year}</td>
+                <td>Family Day</td>
+              </tr>
+              <tr className="date-tint-blue">
+                <td rowSpan={4}>Term 2</td>
+                <td>Monday 26 April {year}</td>
+                <td>School Holiday</td>
+              </tr>
+              <tr className="date-tint-blue">
+                <td>Tuesday 27 April {year}</td>
+                <td>Freedom Day</td>
+              </tr>
+              <tr className="date-tint-blue">
+                <td>Saturday 1 May {year}</td>
+                <td>Workers Day</td>
+              </tr>
+              <tr className="date-tint-blue">
+                <td>Wednesday 16 June {year}</td>
+                <td>Youth Day</td>
+              </tr>
+              <tr className="date-tint-periwinkle">
+                <td rowSpan={2}>Term 3</td>
+                <td>Monday 9 August {year}</td>
+                <td>National Women’s Day</td>
+              </tr>
+              <tr className="date-tint-periwinkle">
+                <td>Friday 24 September {year}</td>
+                <td>Heritage Day</td>
+              </tr>
+            </tbody>
+          </table>
+      ) : (
+        <table className="tabular standout term-dates-table">
+          <tbody>
+            <tr className="date-tint-green">
+              <td rowSpan={3}>Term 1</td>
+              <td>Saturday 21 March {year}</td>
+              <td>Human Rights Day</td>
+            </tr>
+            <tr className="date-tint-green">
+              <td>Friday 3 April {year}</td>
+              <td>Good Friday</td>
+            </tr>
+            <tr className="date-tint-green">
+              <td>Monday 6 April {year}</td>
+              <td>Family Day</td>
+            </tr>
 
-          <tr className="backblue">
-            <td rowSpan={4}>Term 2</td>
-            <td>Monday 27 April</td>
-            <td>Freedom Day</td>
-          </tr>
-          <tr className="backblue">
-            <td>Friday 1 May</td>
-            <td>Workers Day</td>
-          </tr>
-          <tr className="backblue">
-            <td>Monday 15 June</td>
-            <td>School Holiday</td>
-          </tr>
-          <tr className="backblue">
-            <td>Tuesday 16 June</td>
-            <td>Youth Day</td>
-          </tr>
+            <tr className="date-tint-blue">
+              <td rowSpan={4}>Term 2</td>
+              <td>Monday 27 April {year}</td>
+              <td>Freedom Day</td>
+            </tr>
+            <tr className="date-tint-blue">
+              <td>Friday 1 May {year}</td>
+              <td>Workers Day</td>
+            </tr>
+            <tr className="date-tint-blue">
+              <td>Monday 15 June {year}</td>
+              <td>School Holiday</td>
+            </tr>
+            <tr className="date-tint-blue">
+              <td>Tuesday 16 June {year}</td>
+              <td>Youth Day</td>
+            </tr>
 
-          <tr className="backpink">
-            <td rowSpan={3}>Term 3</td>
-            <td>Sunday 9 August</td>
-            <td>National Women’s Day</td>
-          </tr>
-          <tr className="backpink">
-            <td>Monday 10 August</td>
-            <td>Public Holiday</td>
-          </tr>
-          <tr className="backpink">
-            <td>Thursday 24 September</td>
-            <td>Heritage Day</td>
-          </tr>
-        </tbody>
-      </table>
+            <tr className="date-tint-periwinkle">
+              <td rowSpan={3}>Term 3</td>
+              <td>Sunday 9 August {year}</td>
+              <td>National Women’s Day</td>
+            </tr>
+            <tr className="date-tint-periwinkle">
+              <td>Monday 10 August {year}</td>
+              <td>Public Holiday</td>
+            </tr>
+            <tr className="date-tint-periwinkle">
+              <td>Thursday 24 September {year}</td>
+              <td>Heritage Day</td>
+            </tr>
+          </tbody>
+        </table>
+      )}
     </>
   );
 

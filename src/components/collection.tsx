@@ -70,49 +70,11 @@ function useMediaQuery(query: string) {
 }
 
 /**
- * Scrolls *all* scrollable containers back to the top.
- *
- * Your app uses scrollable divs (e.g. `.body { overflow: auto; }` in App.css),
- * so `window.scrollTo(...)` alone is not enough.
- */
-function scrollAllToTop() {
-  // 1) Page/document scroll (if any)
-  const rootScroller = document.scrollingElement as HTMLElement | null;
-  if (rootScroller)
-    rootScroller.scrollTo({ top: 0, left: 0, behavior: "smooth" });
-
-  // 2) Any scrollable containers (overflow: auto/scroll)
-  const elements = Array.from(document.querySelectorAll<HTMLElement>("*"));
-
-  for (const el of elements) {
-    const style = window.getComputedStyle(el);
-    const overflowY = style.overflowY;
-    const overflowX = style.overflowX;
-
-    const canScrollY =
-      (overflowY === "auto" || overflowY === "scroll") &&
-      el.scrollHeight > el.clientHeight;
-    const canScrollX =
-      (overflowX === "auto" || overflowX === "scroll") &&
-      el.scrollWidth > el.clientWidth;
-
-    if (!canScrollY && !canScrollX) continue;
-
-    // Only reset if it actually moved (avoids pointless work).
-    if (el.scrollTop !== 0 || el.scrollLeft !== 0) {
-      el.scrollTo({ top: 0, left: 0, behavior: "smooth" });
-    }
-  }
-}
-
-/**
  * Renders a selectable collection of "books" (sections).
  *
  * - Desktop/wide: renders a button for each section.
  * - Mobile/narrow: renders previous/current/next controls (with looping).
  *   The mobile selector is shown both above and below the content.
- *
- * Navigation always scrolls *all* scroll containers back to the top.
  */
 export default function Collection({ base, contents }: Props) {
   const navigate = useNavigate();
@@ -130,7 +92,6 @@ export default function Collection({ base, contents }: Props) {
     const firstPath = `/${base}/${contents[0].url}`;
     if (!bookUrl || !selected) {
       navigate(firstPath, { replace: true });
-      scrollAllToTop();
     }
   }, [base, bookUrl, contents, navigate, selected]);
 
@@ -144,7 +105,6 @@ export default function Collection({ base, contents }: Props) {
 
   const goToUrl = (url: string) => {
     navigate(`/${base}/${url}`);
-    scrollAllToTop();
   };
 
   const goPrev = () => {

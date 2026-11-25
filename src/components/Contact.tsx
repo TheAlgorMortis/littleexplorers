@@ -56,12 +56,12 @@ function ContactDetails() {
 
       <p className="secPoint">
         <FaClock />
-        7:00am – 6:00pm Mon-Fri (School Term)
+        7:15am – 6:00pm Mon-Fri (School Term)
       </p>
 
       <p className="secPoint">
         <FaClock />
-        7:00am – 5:30pm Mon-Fri (Holiday Care)
+        7:15am – 5:30pm Mon-Fri (Holiday Care)
       </p>
 
       <p>

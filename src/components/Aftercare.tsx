@@ -80,7 +80,7 @@ function Welcome() {
     <>
       <div className="flexRow">
         <H2 icon={<FaBus />}>Aftercare</H2>
-        <h3> - Grade R, RR, 1-3</h3>
+        <h3> - Grade R, RR, 1-4</h3>
       </div>
 
       <p className="secPoint">
@@ -143,7 +143,7 @@ function Welcome() {
 
       <p className="secPoint">
         <FaInfoCircle />
-        Holiday club runs from 7:00am to 5:30pm
+        Holiday club runs from 7:15am to 5:30pm
       </p>
     </>
   );
@@ -164,23 +164,18 @@ function Welcome() {
         English children, but we also cater for Afrikaans children.
       </p>
 
+      <h3>Durbanville Primary School</h3>
+      <p>
+        We cater for Grade 4. Homework assistance is mainly for English
+        children, but we also cater for Afrikaans children.
+      </p>
+
       <button
         className="outerButton"
         onClick={() => navigate("/home/term-dates")}
       >
         See Term Dates
       </button>
-
-      <H2 icon={<FaGraduationCap />}>Aftercare in 2027</H2>
-
-      <p>
-        In 2027, we intend to extend our home work hub and aftercare facility to
-        children attending Durbanville Primary School.
-      </p>
-      <p>
-        This will only cover grade 4. Homework assistance will be mainly for
-        English children.
-      </p>
     </>
   );
 

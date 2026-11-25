@@ -137,7 +137,7 @@ function PreschoolHome() {
         <h3>
           <FaClock /> SCHOOL OPENS:
         </h3>
-        <h2>7:00</h2>
+        <h2>7:15</h2>
       </div>
 
       <div className="flexRow">

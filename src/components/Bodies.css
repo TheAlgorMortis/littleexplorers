@@ -611,3 +611,38 @@
     font-size: 1.2rem;
   }
 }
+
+table.term-dates-table {
+  background: #fff;
+}
+
+.term-dates-table thead {
+  background: #ebcaeb;
+}
+
+.term-dates-table--season tbody tr:first-child {
+  background: #fbdcb8;
+}
+
+.term-dates-table--term tbody tr:nth-child(1),
+.term-dates-table--season tbody tr:nth-child(2),
+.term-dates-table .date-tint-green {
+  background: #e4eeb2;
+}
+
+.term-dates-table--term tbody tr:nth-child(2),
+.term-dates-table--season tbody tr:nth-child(3),
+.term-dates-table .date-tint-blue {
+  background: #ccebec;
+}
+
+.term-dates-table--term tbody tr:nth-child(3),
+.term-dates-table--season tbody tr:nth-child(4),
+.term-dates-table .date-tint-periwinkle {
+  background: #c5d0f4;
+}
+
+.term-dates-table--term tbody tr:nth-child(4),
+.term-dates-table--season tbody tr:nth-child(5) {
+  background: #f8c7d1;
+}
