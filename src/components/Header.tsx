@@ -129,9 +129,6 @@ function Title({ compact = false }: { compact?: boolean }) {
     <div className={compact ? "titleGroup titleGroupCompact" : "titleGroup"}>
       <h1 className="title">
         little e<span className="title-red">x</span>plorers{" "}
-        <span className="christmasHat" aria-hidden="true">
-          <span className="christmasHatBrim" />
-        </span>
       </h1>
       <h2 className="subtitle"> AFTERCARE AND PRESCHOOL </h2>
     </div>
